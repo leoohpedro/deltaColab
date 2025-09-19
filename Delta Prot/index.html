@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delta Colab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="2.png" alt="Logo" class="logo">
+    <h1>App Delta Colab</h1>
+  </header>
+
+  <!-- Modal inicial -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <img src="logo1.png" alt="Logo" class="logo">
+    <h2>Preencha seus dados</h2>
+    <input type="number" id="matricula" placeholder="Matrícula" maxlength="10" oninput="validarMatricula(this)">
+    <input type="text" id="nome" placeholder="Nome" oninput="validarTexto(this); maiusculo(this)">
+    <input type="text" id="fazenda" placeholder="Nome da Fazenda" oninput="validarTexto(this); maiusculo(this)">
+    <select id="operacao">
+      <option value="">Selecione a operação</option>
+      <option value="Barcia">BARCIA</option>
+      <option value="Perfilhamento">PERFILHAMENTO</option>
+      <option value="Vinhaça caminhão">VINHAÇA CAMINHÃO</option>
+    </select>
+    <p class="error" id="error">⚠ Preencha todos os campos corretamente!</p>
+    <button onclick="confirmarDados()">Confirmar</button>
+  </div>
+</div>
+
+  <main>
+    <!-- Página inicial -->
+    <section id="home" class="active">
+      <p>Escolha para onde deseja ir:</p>
+      <button onclick="mostrarPagina('page1')">Aferição Hidro Roll</button>
+      <button onclick="mostrarPagina('page2')">Lançamento de Produção</button>
+    </section>
+
+    <!-- Página 1 -->
+    <section id="page1">
+      <h2>Aferição do Hidro Roll</h2>
+      <div class="form-group">
+        <input type="number" id="frota" placeholder="Frota" maxlength="6" oninput="validarFrota(this)">
+        <input type="number" id="velocidade" placeholder="Velocidade">
+        <input type="number" id="variacao" placeholder="Variação" value="10">
+        <input type="number" id="metros" placeholder="Metros por minuto">
+    </div>
+    <div class="botoes">
+        <button onclick="abrirCronometro()">Cronômetro</button>
+        <button onclick="calcular()">Calcular</button>
+        <button id="btnWhatsApp" onclick="enviarWhatsApp()" style="display:none;">Enviar para WhatsApp</button>
+        <button onclick="mostrarPagina('home')">Voltar</button>
+
+    </div>
+
+    <div class="resultado" id="resultado" style="margin-top:20px; font-weight:bold;"></div>
+    <div class="status" id="status" style="margin-top:10px; font-weight:bold;"></div>
+
+      
+
+    <!-- Modal do Cronômetro -->
+    <div class="modal" id="modalCronometro">
+    <div class="modal-content">
+        <h2>Cronômetro</h2>
+        <label id="timer">00:00</label>
+        <div style="margin-top:20px;">
+        <button id="btnIniciar" onclick="toggleCronometro()">Iniciar</button>
+        <button onclick="fecharCronometro()">Fechar</button>
+        </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Página 2 -->
+    <section id="page2">
+      <h2>Lançamento de Produção</h2>
+        <div class="form-group">
+            <input type="number" id="hidroRoll" placeholder="Hidro Roll" maxlength="6" oninput="validarFrota(this)">
+            <input type="number" id="metrosLancados" placeholder="Quantos metros?">
+            
+        </div>
+
+        <div class="lista-lancamentos" id="listaLancamentos" style="margin-top:15px; font-weight:bold;"></div>
+        <div class="botoes">
+            <button onclick="adicionarLancamento()">Adicionar</button>
+            <button id="btnWhatsApp2" onclick="enviarWhatsAppLancamento()" style="display:none; margin-top:20px;">Enviar para WhatsApp</button>
+            <button onclick="mostrarPagina('home')">Voltar</button>
+        </div>
+       
+    </section>
+    
+  </main>
+
+   <footer>
+    Desenvolvido por <strong>Leonardo Pedro</strong>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

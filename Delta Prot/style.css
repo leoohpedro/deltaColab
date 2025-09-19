@@ -1,0 +1,215 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f9;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(90deg, #3E733C, #92BF4E);
+  color: white;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* sombra leve */
+  border-radius: 0 0 15px 15px; /* cantos arredondados embaixo */
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centraliza verticalmente */
+  align-items: center;     /* centraliza horizontalmente */
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+section {
+  display: none;           /* padrão escondido */
+  flex-direction: column;  /* organiza os elementos em coluna */
+  justify-content: center;
+  align-items: center;
+  gap: 15px;               /* espaçamento entre inputs, botões e labels */
+  width: 100%;
+  max-width: 500px;        /* limita largura máxima */
+}
+
+section.active {
+  display: flex;           /* ativa a seção visível */
+}
+
+button {
+  background: #3E733C;
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 80%;
+  max-width: 300px;
+}
+
+button:hover {
+  background: #92BF4E;
+}
+
+.logo {
+  width: 50px; /* Ajuste conforme necessário */
+  height: auto;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none; /* começa escondido */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.modal-content h2 {
+  margin-bottom: 15px;
+}
+
+.modal-content #timer {
+  font-size: 28px;
+}
+
+
+.modal-content input, 
+.modal-content select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.modal-content input:hover{
+  border-color: #007bff;
+}
+
+input:focus, select:focus {
+  border-color: #699349; /* cor da borda */
+  background-color: #e6f0ff; /* cor de fundo ao focar */
+  outline: none; /* remove a linha de foco padrão */
+  box-shadow: 0 0 5px rgba(0,123,255,0.5); /* sombra suave */
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid ;
+  font-size: 16px;
+  background: #fff url('seta.png') no-repeat right 10px center; /* seta custom */
+  background-size: 20px;
+  appearance: none; /* remove estilo padrão */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+select:focus {
+  border-color: #699349;
+  box-shadow: 0 0 5px rgba(0,123,255,0.5);
+  outline: none;
+}
+
+select option {
+  padding: 10px; /* melhora espaçamento */
+  background: #fff;
+  color: #333;
+}
+
+
+.error {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+  display: none;
+}
+
+footer {
+  background: #f1f1f1;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+  color: #555;
+  border-top: 1px solid #ddd;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+  width: 80%;
+  max-width: 400px;
+}
+
+.form-group input {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.cronometro {
+  margin: 20px 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.botoes {
+  flex-direction: column;
+  gap: 1px;
+  width: 100%;         /* mesma largura dos inputs */
+}
+
+.form-group input {
+  width: 100%;         /* ocupa toda a largura do container */
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+input:focus, select:focus {
+  transition: 0.3s;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 22px; }
+  p  { font-size: 16px; }
+  button { font-size: 14px; padding: 12px 20px; }
+}
